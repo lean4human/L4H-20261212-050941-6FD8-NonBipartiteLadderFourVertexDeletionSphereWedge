@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Five columns with the circular seam and six columns with the twisted seam are the first eligible cases in their respective families.",
+      "clause": "range-and-parity",
+      "conclusion": "The registered conclusion applies to each allowed graph, so each circular ladder of odd column count and Möbius ladder of even column count is included.",
+      "definitions": "False encodes seam parameter zero for the circular ladder and true encodes seam parameter one for the Möbius ladder.",
+      "dependencies": "The range correspondence uses the paper’s ladder parametrization and parity lemma, and Lean uses Bool and natural number arithmetic.",
+      "hypotheses": "The hypotheses require at least five columns and an odd column count plus seam parameter, the non-bipartite parity from Lemma Two dot One.",
+      "nonvacuity": "The two first eligible cases show that each family contributes inputs, and adding two columns preserves eligibility within either family.",
+      "quantifiers": "The leading binders range over every natural column count and both Boolean seam choices, with the two restrictions imposed by implications.",
+      "scope_and_credit": "This is precisely the non-bipartite range in the first sentence posed by Agarwal, Basak, Dubey, and Ghosh.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Interior successors preserve the row. At the last column the successor is the first column, and the row agrees with addition modulo two.",
+      "clause": "ladder-edges",
+      "conclusion": "The forward and reverse successor clauses, together with the symmetric rung relation and the distinctness condition, give the same simple undirected graph as the source.",
+      "definitions": "Same-column opposite rows make rungs. The cyclic successor makes the rails, with the row switched only across the seam when twisted is true.",
+      "dependencies": "The predicate is built with Mathlib SimpleGraph, and the source’s first section specifies the vertices and three kinds of edges.",
+      "hypotheses": "At least five columns ensures the cyclic successor advances to a distinct column. The seam parameter fixes the pair of edges from the last column to the first.",
+      "nonvacuity": "Each column has a rung, and each seam choice supplies two seam edges meeting the first and last columns.",
+      "quantifiers": "The adjacency predicate ranges over all pairs of vertices in the product of finite columns and the two Boolean rows.",
+      "scope_and_credit": "The graph definition supports the four authors’ first sentence of Question Nine dot Two, including both seam conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At five columns the complement has six vertices. In general, the empty face has no realization point since the sum of coordinates is one.",
+      "clause": "cut-complex-realization",
+      "conclusion": "The union of the closed facet simplices, with the subspace topology, is the geometric realization of the cut complex. Supports may be proper subsets of their facets.",
+      "definitions": "Nonnegative coordinates summing to one and vanishing off the deletion set are exactly the points of the closed simplex on that set.",
+      "dependencies": "Complement, cardinality and sum use Mathlib finite sets, and the induced simple graph is checked for preconnectedness on the nonempty survivor set.",
+      "hypotheses": "The vertex set has twice the column count, so a complement of a four-element deletion set has the required cut size.",
+      "nonvacuity": "A vertex has three neighbors. Deleting those neighbors and one further vertex while retaining the given vertex produces a disconnected complement with another surviving vertex.",
+      "quantifiers": "A point has one real coordinate per vertex and comes with some four-element deletion set whose complement induces a disconnected graph.",
+      "scope_and_credit": "The paper’s general facet definition in Section One specializes to the cut index in the first sentence of Question Nine dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each tested set and each one-vertex erasure used by the filters is nonempty, so preconnectedness agrees with the usual connectedness test here.",
+      "clause": "connected-and-two-connected-counts",
+      "conclusion": "The filter cardinalities count the connected induced sets of cut size and the two-connected induced sets of the next size exactly.",
+      "definitions": "The induced graph is tested for preconnectedness. Two-connectivity additionally requires at least three vertices and connectedness after deleting every member.",
+      "dependencies": "Mathlib powersets, filters, erasure and induced graph preconnectedness express the definitions in Sections One and Two.",
+      "hypotheses": "The two filters use the cut size and the cut size increased by one. The first size is at least six for every eligible ladder.",
+      "nonvacuity": "Both tested sizes fit within the graph. A zero count, if obtained by filtering, is preserved as a genuine cardinality.",
+      "quantifiers": "The powerset contains each vertex set once, and the two-connectivity test ranges over every vertex belonging to the tested set.",
+      "scope_and_credit": "These two counts are the graph invariants defined by the four authors and used in their multiplicity formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower binomial argument is at least five. An integer multiplicity of zero permits precisely a wedge with zero summands.",
+      "clause": "sphere-multiplicity-formula",
+      "conclusion": "The arithmetic is in the integers, preserving the signed formula of Equation One dot One and, in the conclusion, requiring equality to a natural copy count.",
+      "definitions": "The binomial coefficient uses one less than the vertex total and one less than the cut size. The connected count is subtracted and the two-connected count is added.",
+      "dependencies": "Nat.choose supplies the binomial coefficient, with integer casts placed before subtraction and addition to preserve the formula.",
+      "hypotheses": "The underlying vertex total is twice the column count, and four-vertex deletion fixes the cut size to four less than that total.",
+      "nonvacuity": "All three terms give finite values for each allowed graph, and the integer equation fixes at most one natural copy count.",
+      "quantifiers": "The formula is evaluated separately for each eligible ladder, using its own cut size and both induced-subgraph counts.",
+      "scope_and_credit": "Equation One dot One is the authors’ stated definition. Table Two gives finite homology data motivating its use at this cut index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero copies the target space consists of the origin alone, matching the paper’s convention for a wedge with zero summands.",
+      "clause": "universal-wedge-conclusion",
+      "conclusion": "The finite union identifies the sphere basepoints at the origin. Its subspace topology agrees with the wedge topology by the compact-to-Hausdorff identification. Nonempty expresses existence of the homotopy equivalence.",
+      "definitions": "Each four-coordinate block contains a unit three-sphere centered at the first coordinate vector, and all other blocks are zero on that sphere.",
+      "dependencies": "ContinuousMap.HomotopyEquiv expresses the topology used in the conclusion. The new target uses the full name in place of the older scoped notation.",
+      "hypotheses": "The natural copy count, cast to the integers, must equal the specified signed multiplicity for the graph in the outer binders.",
+      "nonvacuity": "For each positive copy count every block gives a full sphere, and any pair of different spheres meets precisely at the common origin.",
+      "quantifiers": "Every allowed ladder must admit a natural copy count and an inhabitant of the homotopy-equivalence type for its realization and wedge.",
+      "scope_and_credit": "The positive proposition is the entire first sentence of the four authors’ question. Their main theorem reaches smaller cut indices, and the separate bipartite three-vertex branch has its own theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "25ef072c181f837aa1e8d8460329d9e37005f51495a7ef699067a309aea64695",
+  "repository": "lean4human/L4H-20261212-050941-6FD8-NonBipartiteLadderFourVertexDeletionSphereWedge",
+  "reviewer_operation": "site-review-BZX_jCaVSYedQ8wpPXjRXYGeV69w3BDSnwWnasYTqkc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Question Nine dot Two is a complete yes-or-no question. The six clauses account for its universal non-bipartite range, the precise ladder edges, the four-vertex facets and their realization, the induced connectivity counts, Equation One dot One, and the exact finite wedge of three-spheres. The adjacent sentence supplies separate bipartite questions. The new frozen target expresses the same existence claim by the fully qualified Mathlib name for homotopy equivalence.",
+  "source_digest": "6cefdef902581489935cb4b669c3302e76a35a77eb4eba36c771b3ac3768206c",
+  "target_id": "proposition"
+}

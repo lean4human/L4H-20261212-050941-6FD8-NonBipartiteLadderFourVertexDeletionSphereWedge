@@ -24,6 +24,30 @@
           "value": "解答将确定梯图割复形的球面楔和描述能否推广到规定范围内每一个非二分环形梯图和莫比乌斯梯图的四顶点删除情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowable circular case has five columns and the first allowable Möbius case has six. Each four-vertex deletion leaves at least six vertices, and the wedge with zero copies is a point as in the paper.",
+        "correspondence": {
+          "conclusion": "The positive statement requires a homotopy equivalence for each eligible ladder and fixes the natural multiplicity of the three-spheres by the integer equality in Equation One dot One.",
+          "correspondence": "The graph and parity match the introduction and Lemma Two dot One. The facet and connectivity definitions and the sphere count specialize to four-vertex deletion, and the last line states existence of the homotopy equivalence.",
+          "definitions": "The graph has two rows with circular or twisted seam edges. Its cut complex is realized by barycentric coordinates supported on disconnecting four-element deletion sets. The formula counts connected and two-connected induced vertex sets.",
+          "hypotheses": "The column count is an integer at least five, the seam choice has two values, and their sum is odd by the parity criterion in Lemma Two dot One.",
+          "reviewer": "site-review-BZX_jCaVSYedQ8wpPXjRXYGeV69w3BDSnwWnasYTqkc",
+          "scope": "The first sentence is a standalone universal question. The second sentence separately asks for the homotopy types at four and three deletions for bipartite ladders.",
+          "source_statement": "The first sentence of Question Nine dot Two asks whether the specified homotopy equivalence holds for every non-bipartite ladder with at least five columns."
+        },
+        "dependencies": "Mathlib supplies graphs, finite sets, real coordinate topology and homotopy equivalences. The source supplies the definitions, parity criterion and motivating small examples.",
+        "domains": "The model uses finite columns, two Boolean rows, two Boolean seam choices, finite vertex subsets and integers for the multiplicity formula. Real coordinate subspaces carry their subspace topologies.",
+        "evidence": {
+          "audit_sha256": "85a20f7aff4e777ad7737a31fb06caed4fdbe25b2baa204945212dc1a7822907",
+          "owner_pull_request": 2,
+          "proposal_sha256": "25ef072c181f837aa1e8d8460329d9e37005f51495a7ef699067a309aea64695"
+        },
+        "nonvacuity": "Each parity branch occurs. In either branch deleting the three neighbors of a vertex and one additional vertex leaves that vertex isolated with other vertices still present, giving a facet of the four-vertex deletion complex.",
+        "preparer": "site-publication-5cd80a9e7aabfca77c7eb8e5b962cdd4495b405c",
+        "reviewer": "site-review-BZX_jCaVSYedQ8wpPXjRXYGeV69w3BDSnwWnasYTqkc",
+        "source_sha256": "6cefdef902581489935cb4b669c3302e76a35a77eb4eba36c771b3ac3768206c",
+        "target_digest": "8702728a30ced3afc04d7d66182f0f5e25621f2e6faf983037c76fab59ae2043"
+      },
       "source": {
         "authors": [
           "Anshu Agarwal",
@@ -37,7 +61,7 @@
         "revision": "5cd80a9e7aabfca77c7eb8e5b962cdd4495b405c",
         "sha256": "6cefdef902581489935cb4b669c3302e76a35a77eb4eba36c771b3ac3768206c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8702728a30ced3afc04d7d66182f0f5e25621f2e6faf983037c76fab59ae2043"
     }
   }
