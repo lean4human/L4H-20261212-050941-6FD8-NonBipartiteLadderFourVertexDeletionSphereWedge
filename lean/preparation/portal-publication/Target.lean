@@ -1,7 +1,6 @@
 import Mathlib
 
 def wishpool_target_prop : Prop :=
-  open scoped ContinuousMap in
   by
     classical
     exact
@@ -44,4 +43,4 @@ def wishpool_target_prop : Prop :=
                 Finset.sum Finset.univ (fun j : Fin 4 =>
                   (x (i, j) - (if j = 0 then 1 else 0)) ^ 2) = 1 ∧
                 ∀ j : Fin copies, j ≠ i → ∀ a : Fin 4, x (j, a) = 0}
-          (copies : ℤ) = beta ∧ Nonempty (realization ≃ₕ wedge)
+          (copies : ℤ) = beta ∧ Nonempty (ContinuousMap.HomotopyEquiv realization wedge)
