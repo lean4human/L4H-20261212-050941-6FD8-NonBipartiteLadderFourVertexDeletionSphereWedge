@@ -24,6 +24,30 @@
           "value": "解答将确定梯图割复形的球面楔和描述能否推广到规定范围内每一个非二分环形梯图和莫比乌斯梯图的四顶点删除情形。"
         }
       },
+      "review": {
+        "boundary_cases": "At five columns the circular ladder is included. At six columns the Möbius ladder is included. The surviving set has at least six vertices and a wedge with zero summands is a point.",
+        "correspondence": {
+          "conclusion": "The existence of a homotopy equivalence with a wedge of exactly the number of three-spheres in Equation One dot One is the positive proposition being registered.",
+          "correspondence": "Question Nine dot Two, the introduction, and the definitions and parity lemma supply the claim and each mathematical ingredient in the fixed target.",
+          "definitions": "The row and column graph, induced connectivity, four-vertex facets, sphere count, barycentric realization and finite wedge agree with the definitions in the paper.",
+          "hypotheses": "Every natural column count at least five and both seam choices are considered under the odd sum of the column count and seam parameter, as in the parity criterion.",
+          "reviewer": "site-review-YcoB9qNhl5aUlVFKSXfN-MYJ8-0ZhoQWsi-dA5P_S1Y",
+          "scope": "The registered branch is the complete first sentence of Question Nine dot Two. Its second sentence asks for the homotopy types at four and three deletions for the bipartite families.",
+          "source_statement": "The first sentence of Question Nine dot Two asks the same universal yes-or-no question about the four-vertex deletion complex of a non-bipartite ladder."
+        },
+        "dependencies": "The target uses Mathlib graph, finite-set and topology definitions. The paper supplies the motivating theorem and finite homology evidence. The fixed Trureturing theorem concerns the independent bipartite three-vertex branch.",
+        "domains": "The columns have natural size and the two rows and seam choices are Boolean. The cut count uses finite vertex subsets and integer arithmetic. The two spaces use the subspace topology of finite products of real lines.",
+        "evidence": {
+          "audit_sha256": "533af90313c2b7baf3473eebed4d3f32bc1443b3fb4f462bdaa53390e0513e3a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a882dd7573c196c88ee8e894e9a5f3c34e625b8fac2285dca271fc8f3d75b826"
+        },
+        "nonvacuity": "Both parity branches occur. In either family a vertex can survive the deletion of its three neighbors and a fourth distinct vertex, with other vertices also surviving. This supplies four-vertex facets.",
+        "preparer": "site-publication-716e1e634444cf061323aea41ac2ceb16d6dfbc5",
+        "reviewer": "site-review-YcoB9qNhl5aUlVFKSXfN-MYJ8-0ZhoQWsi-dA5P_S1Y",
+        "source_sha256": "1501602ebf415e3e5861f2c391e288036bc039778205d8dd835c44b98dbdeffb",
+        "target_digest": "4d664d2401936fba5f006ca04ad5dd81b0df4893f8ec56970b5c242dd99d433e"
+      },
       "source": {
         "authors": [
           "Anshu Agarwal",
@@ -37,7 +61,7 @@
         "revision": "716e1e634444cf061323aea41ac2ceb16d6dfbc5",
         "sha256": "1501602ebf415e3e5861f2c391e288036bc039778205d8dd835c44b98dbdeffb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d664d2401936fba5f006ca04ad5dd81b0df4893f8ec56970b5c242dd99d433e"
     }
   }
