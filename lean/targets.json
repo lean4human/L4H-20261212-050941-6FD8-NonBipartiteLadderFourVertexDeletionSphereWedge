@@ -34,11 +34,11 @@
         "locator": "Question Nine dot Two, first sentence, on four-vertex deletion in non-bipartite ladders.",
         "path": "README.md",
         "prior_credit": "Agarwal, Basak, Dubey, and Ghosh posed the question. Their main theorem establishes the wedge formula for smaller cut indices, and Table Two reports reduced Betti numbers for two non-bipartite ladders at the cut index in this question.",
-        "revision": "716e1e634444cf061323aea41ac2ceb16d6dfbc5",
-        "sha256": "1501602ebf415e3e5861f2c391e288036bc039778205d8dd835c44b98dbdeffb"
+        "revision": "5cd80a9e7aabfca77c7eb8e5b962cdd4495b405c",
+        "sha256": "6cefdef902581489935cb4b669c3302e76a35a77eb4eba36c771b3ac3768206c"
       },
       "state": "preparing",
-      "target_digest": "4d664d2401936fba5f006ca04ad5dd81b0df4893f8ec56970b5c242dd99d433e"
+      "target_digest": "8702728a30ced3afc04d7d66182f0f5e25621f2e6faf983037c76fab59ae2043"
     }
   }
 }
