@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 5$ be an integer, let $t\\in\\{0,1\\}$ with $n+t$ odd, and put $G=G_n^t$. Its vertices are $(i,\\varepsilon)$ with $0\\le i<n$ and $\\varepsilon\\in\\{0,1\\}$. The edges are the rungs $\\{(i,0),(i,1)\\}$, the rails $\\{(i,\\varepsilon),(i+1,\\varepsilon)\\}$ for $0\\le i\\le n-2$, and the seam edges $\\{(n-1,\\varepsilon),(0,(\\varepsilon+t)\\bmod 2)\\}$.\n\nThis includes the circular ladders $CL_n=G_n^0$ for odd $n$ and the Möbius ladders $M_{2n}=G_n^1$ for even $n$. These are precisely the non-bipartite ladders in the two families.",
+      "id": "range-and-parity",
+      "lean_fragment": "∀ (n : ℕ) (twisted : Bool), 5 ≤ n →\n        (n + (if twisted = true then 1 else 0)) % 2 = 1 →\n        let Vertex := Fin n × Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 5$ be an integer, let $t\\in\\{0,1\\}$ with $n+t$ odd, and put $G=G_n^t$. Its vertices are $(i,\\varepsilon)$ with $0\\le i<n$ and $\\varepsilon\\in\\{0,1\\}$. The edges are the rungs $\\{(i,0),(i,1)\\}$, the rails $\\{(i,\\varepsilon),(i+1,\\varepsilon)\\}$ for $0\\le i\\le n-2$, and the seam edges $\\{(n-1,\\varepsilon),(0,(\\varepsilon+t)\\bmod 2)\\}$.",
+      "id": "ladder-edges",
+      "lean_fragment": "let Vertex := Fin n × Bool\n        let rail : Vertex → Vertex → Prop := fun u v =>\n          v.1.val = (u.1.val + 1) % n ∧\n            v.2 = (if u.1.val + 1 = n ∧ twisted = true then !u.2 else u.2)\n        let graph : SimpleGraph Vertex :=\n          { Adj := fun u v =>\n              u ≠ v ∧ ((u.1 = v.1 ∧ u.2 ≠ v.2) ∨ rail u v ∨ rail v u)\n            symm := ⟨by\n              intro u v h\n              refine ⟨Ne.symm h.1, ?_⟩\n              rcases h.2 with ⟨hcol, hrow⟩ | hrail | hrail\n              · exact Or.inl ⟨hcol.symm, Ne.symm hrow⟩\n              · exact Or.inr (Or.inr hrail)\n              · exact Or.inr (Or.inl hrail)⟩\n            loopless := ⟨by\n              intro u h\n              exact h.1 rfl⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The facets of $\\Delta_k(G)$ are the complements $V(G)\\setminus S$ of the $k$-vertex sets $S$ for which the induced subgraph $G[S]$ is disconnected. Here $k=2n-4$, so the facets are the four-vertex sets whose deletion disconnects $G$.",
+      "id": "cut-complex-realization",
+      "lean_fragment": "let realization : Type :=\n          {x : Vertex → ℝ // (∀ v, 0 ≤ x v) ∧ Finset.sum Finset.univ x = 1 ∧\n            ∃ d : Finset Vertex, d.card = 4 ∧ ¬ connected (Finset.univ \\ d) ∧\n              ∀ v, v ∉ d → x v = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $c_k(G)$ counts the $k$-vertex sets inducing connected subgraphs, and $b_{k+1}(G)$ counts the $(k+1)$-vertex sets inducing two-connected subgraphs. An induced subgraph is two-connected if it has at least three vertices, is connected, and stays connected after deleting any one of its vertices.",
+      "id": "connected-and-two-connected-counts",
+      "lean_fragment": "let connected : Finset Vertex → Prop := fun s =>\n          (graph.induce {v | v ∈ s}).Preconnected\n        let subsets := (Finset.univ : Finset Vertex).powerset\n        let c := (subsets.filter fun s => s.card = k ∧ connected s).card\n        let b := (subsets.filter fun s =>\n          s.card = k + 1 ∧ 3 ≤ s.card ∧ connected s ∧\n            ∀ v ∈ s, connected (s.erase v)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of spheres in the question is specified by the paper's formula\n$$\n\\beta_k(G)=\\binom{2n-1}{k-1}-c_k(G)+b_{k+1}(G).\n$$\nHere $c_k(G)$ counts the $k$-vertex sets inducing connected subgraphs, and $b_{k+1}(G)$ counts the $(k+1)$-vertex sets inducing two-connected subgraphs. An induced subgraph is two-connected if it has at least three vertices, is connected, and stays connected after deleting any one of its vertices.",
+      "id": "sphere-multiplicity-formula",
+      "lean_fragment": "let k := 2 * n - 4\n        let connected : Finset Vertex → Prop := fun s =>\n          (graph.induce {v | v ∈ s}).Preconnected\n        let subsets := (Finset.univ : Finset Vertex).powerset\n        let c := (subsets.filter fun s => s.card = k ∧ connected s).card\n        let b := (subsets.filter fun s =>\n          s.card = k + 1 ∧ 3 ≤ s.card ∧ connected s ∧\n            ∀ v ∈ s, connected (s.erase v)).card\n        let beta : ℤ := (Nat.choose (2 * n - 1) (k - 1) : ℤ) - (c : ℤ) + (b : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every ladder $G$ in the specified range, is the geometric realization of $\\Delta_{2n-4}(G)$ homotopy equivalent to a wedge of exactly $\\beta_{2n-4}(G)$ copies of the three-sphere $S^3$?",
+      "id": "universal-wedge-conclusion",
+      "lean_fragment": "∃ copies : ℕ,\n          let wedge : Type :=\n            {x : Fin copies × Fin 4 → ℝ // x = 0 ∨\n              ∃ i : Fin copies,\n                Finset.sum Finset.univ (fun j : Fin 4 =>\n                  (x (i, j) - (if j = 0 then 1 else 0)) ^ 2) = 1 ∧\n                ∀ j : Fin copies, j ≠ i → ∀ a : Fin 4, x (j, a) = 0}\n          (copies : ℤ) = beta ∧ Nonempty (ContinuousMap.HomotopyEquiv realization wedge)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5cd80a9e7aabfca77c7eb8e5b962cdd4495b405c",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether the four-vertex deletion cut complex of every non-bipartite circular or Möbius ladder with at least five columns is homotopy equivalent to a wedge of three-spheres. The multiplicity is the binomial coefficient that chooses one less than the cut size from one less than the vertex count, minus the number of connected vertex sets of the cut size, plus the number of two-connected vertex sets of size one greater.",
+      "credit": "Anshu Agarwal, Biplab Basak, Utkarsh Dubey, and Debolina Ghosh posed this exact question in the first sentence of Question Nine dot Two of their December 2026 preprint. Agarwal and Basak earlier proposed studying ladder cut complexes in general.",
+      "motivation": "The main theorem determines the homotopy type when at least five vertices are deleted in its range of cut indices. The four-vertex case is next, and the preprint reports two non-bipartite examples whose reduced homology is concentrated in degree three.",
+      "statement": "For every ladder $G$ in the specified range, is the geometric realization of $\\Delta_{2n-4}(G)$ homotopy equivalent to a wedge of exactly $\\beta_{2n-4}(G)$ copies of the three-sphere $S^3$?\n\nThe facets of $\\Delta_k(G)$ are the complements $V(G)\\setminus S$ of the $k$-vertex sets $S$ for which the induced subgraph $G[S]$ is disconnected. Here $k=2n-4$, so the facets are the four-vertex sets whose deletion disconnects $G$.\n\nThe number of spheres in the question is specified by the paper's formula\n$$\n\\beta_k(G)=\\binom{2n-1}{k-1}-c_k(G)+b_{k+1}(G).\n$$\nHere $c_k(G)$ counts the $k$-vertex sets inducing connected subgraphs, and $b_{k+1}(G)$ counts the $(k+1)$-vertex sets inducing two-connected subgraphs. An induced subgraph is two-connected if it has at least three vertices, is connected, and stays connected after deleting any one of its vertices.",
+      "title": "Wedges of three-spheres for four-vertex deletion cut complexes of non-bipartite ladders"
+    },
+    "zh": {
+      "contribution": "判定每个至少五列的非二分环形梯图或莫比乌斯梯图的四顶点删除割复形，是否同伦等价于三维球面的楔和。球面个数先取从比顶点总数少一的数目中选出比割指标少一的数目的二项式系数，再减去大小等于割指标的连通顶点集数，加上大小比割指标多一的二连通顶点集数。",
+      "credit": "Anshu Agarwal、Biplab Basak、Utkarsh Dubey 和 Debolina Ghosh 在二〇二六年十二月预印本第一版第九点二问首句提出了这个具体问题。Agarwal 和 Basak 此前提出了研究梯图割复形的一般倡议。",
+      "motivation": "原文主定理在其割指标范围内确定了删去至少五个顶点时的同伦型。四顶点删除是紧接着的情形，预印本给出两个约化同调集中于第三度的非二分梯图算例。",
+      "statement": "对规定范围内的每一个梯图 $G$，割复形 $\\Delta_{2n-4}(G)$ 的几何实现是否同伦等价于恰好 $\\beta_{2n-4}(G)$ 个三维球面 $S^3$ 的楔和？\n\n$\\Delta_k(G)$ 的极大面是 $k$ 元顶点集 $S$ 的补集 $V(G)\\setminus S$，其中诱导子图 $G[S]$ 不连通。这里 $k=2n-4$，因此极大面正是删去后使 $G$ 不连通的四元顶点集。\n\n问题中的球面个数由原文公式给出\n$$\n\\beta_k(G)=\\binom{2n-1}{k-1}-c_k(G)+b_{k+1}(G).\n$$\n其中 $c_k(G)$ 计数诱导连通子图的 $k$ 元顶点集，$b_{k+1}(G)$ 计数诱导二连通子图的 $(k+1)$ 元顶点集。二连通子图至少有三个顶点，本身连通，且删去其中任一顶点后仍连通。",
+      "title": "非二分梯图的四顶点删除割复形与三维球面楔和"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-050941-6FD8-NonBipartiteLadderFourVertexDeletionSphereWedge",
+  "review_scope": {
+    "boundary_cases": "The first allowable circular case has five columns and the first allowable Möbius case has six. Each four-vertex deletion leaves at least six vertices, and the wedge with zero copies is a point as in the paper.",
+    "correspondence": {
+      "conclusion": "The positive statement requires a homotopy equivalence for each eligible ladder and fixes the natural multiplicity of the three-spheres by the integer equality in Equation One dot One.",
+      "correspondence": "The graph and parity match the introduction and Lemma Two dot One. The facet and connectivity definitions and the sphere count specialize to four-vertex deletion, and the last line states existence of the homotopy equivalence.",
+      "definitions": "The graph has two rows with circular or twisted seam edges. Its cut complex is realized by barycentric coordinates supported on disconnecting four-element deletion sets. The formula counts connected and two-connected induced vertex sets.",
+      "hypotheses": "The column count is an integer at least five, the seam choice has two values, and their sum is odd by the parity criterion in Lemma Two dot One.",
+      "reviewer": "site-review-BZX_jCaVSYedQ8wpPXjRXYGeV69w3BDSnwWnasYTqkc",
+      "scope": "The first sentence is a standalone universal question. The second sentence separately asks for the homotopy types at four and three deletions for bipartite ladders.",
+      "source_statement": "The first sentence of Question Nine dot Two asks whether the specified homotopy equivalence holds for every non-bipartite ladder with at least five columns."
+    },
+    "dependencies": "Mathlib supplies graphs, finite sets, real coordinate topology and homotopy equivalences. The source supplies the definitions, parity criterion and motivating small examples.",
+    "domains": "The model uses finite columns, two Boolean rows, two Boolean seam choices, finite vertex subsets and integers for the multiplicity formula. Real coordinate subspaces carry their subspace topologies.",
+    "nonvacuity": "Each parity branch occurs. In either branch deleting the three neighbors of a vertex and one additional vertex leaves that vertex isolated with other vertices still present, giving a facet of the four-vertex deletion complex.",
+    "preparer": "site-publication-5cd80a9e7aabfca77c7eb8e5b962cdd4495b405c",
+    "reviewer": "site-review-BZX_jCaVSYedQ8wpPXjRXYGeV69w3BDSnwWnasYTqkc",
+    "source_sha256": "6cefdef902581489935cb4b669c3302e76a35a77eb4eba36c771b3ac3768206c",
+    "target_digest": "8702728a30ced3afc04d7d66182f0f5e25621f2e6faf983037c76fab59ae2043"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anshu Agarwal",
+      "Biplab Basak",
+      "Utkarsh Dubey",
+      "Debolina Ghosh"
+    ],
+    "locator": "Question Nine dot Two, first sentence, on four-vertex deletion in non-bipartite ladders.",
+    "path": "README.md",
+    "prior_credit": "Agarwal, Basak, Dubey, and Ghosh posed the question. Their main theorem establishes the wedge formula for smaller cut indices, and Table Two reports reduced Betti numbers for two non-bipartite ladders at the cut index in this question.",
+    "revision": "5cd80a9e7aabfca77c7eb8e5b962cdd4495b405c",
+    "sha256": "6cefdef902581489935cb4b669c3302e76a35a77eb4eba36c771b3ac3768206c"
+  },
+  "source_digest": "6cefdef902581489935cb4b669c3302e76a35a77eb4eba36c771b3ac3768206c",
+  "sources": {
+    "README.md": {
+      "sha256": "6cefdef902581489935cb4b669c3302e76a35a77eb4eba36c771b3ac3768206c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  by\n    classical\n    exact\n      ∀ (n : ℕ) (twisted : Bool), 5 ≤ n →\n        (n + (if twisted = true then 1 else 0)) % 2 = 1 →\n        let Vertex := Fin n × Bool\n        let rail : Vertex → Vertex → Prop := fun u v =>\n          v.1.val = (u.1.val + 1) % n ∧\n            v.2 = (if u.1.val + 1 = n ∧ twisted = true then !u.2 else u.2)\n        let graph : SimpleGraph Vertex :=\n          { Adj := fun u v =>\n              u ≠ v ∧ ((u.1 = v.1 ∧ u.2 ≠ v.2) ∨ rail u v ∨ rail v u)\n            symm := ⟨by\n              intro u v h\n              refine ⟨Ne.symm h.1, ?_⟩\n              rcases h.2 with ⟨hcol, hrow⟩ | hrail | hrail\n              · exact Or.inl ⟨hcol.symm, Ne.symm hrow⟩\n              · exact Or.inr (Or.inr hrail)\n              · exact Or.inr (Or.inl hrail)⟩\n            loopless := ⟨by\n              intro u h\n              exact h.1 rfl⟩ }\n        let k := 2 * n - 4\n        let connected : Finset Vertex → Prop := fun s =>\n          (graph.induce {v | v ∈ s}).Preconnected\n        let subsets := (Finset.univ : Finset Vertex).powerset\n        let c := (subsets.filter fun s => s.card = k ∧ connected s).card\n        let b := (subsets.filter fun s =>\n          s.card = k + 1 ∧ 3 ≤ s.card ∧ connected s ∧\n            ∀ v ∈ s, connected (s.erase v)).card\n        let beta : ℤ := (Nat.choose (2 * n - 1) (k - 1) : ℤ) - (c : ℤ) + (b : ℤ)\n        let realization : Type :=\n          {x : Vertex → ℝ // (∀ v, 0 ≤ x v) ∧ Finset.sum Finset.univ x = 1 ∧\n            ∃ d : Finset Vertex, d.card = 4 ∧ ¬ connected (Finset.univ \\ d) ∧\n              ∀ v, v ∉ d → x v = 0}\n        ∃ copies : ℕ,\n          let wedge : Type :=\n            {x : Fin copies × Fin 4 → ℝ // x = 0 ∨\n              ∃ i : Fin copies,\n                Finset.sum Finset.univ (fun j : Fin 4 =>\n                  (x (i, j) - (if j = 0 then 1 else 0)) ^ 2) = 1 ∧\n                ∀ j : Fin copies, j ≠ i → ∀ a : Fin 4, x (j, a) = 0}\n          (copies : ℤ) = beta ∧ Nonempty (ContinuousMap.HomotopyEquiv realization wedge)\n",
+    "state": "preparing",
+    "target_digest": "8702728a30ced3afc04d7d66182f0f5e25621f2e6faf983037c76fab59ae2043"
+  },
+  "target_id": "proposition"
+}
