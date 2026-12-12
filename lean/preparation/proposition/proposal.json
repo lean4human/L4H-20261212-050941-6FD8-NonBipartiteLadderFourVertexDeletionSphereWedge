@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 5$ be an integer, let $t\\in\\{0,1\\}$ with $n+t$ odd, and put $G=G_n^t$. Its vertices are $(i,\\varepsilon)$ with $0\\le i<n$ and $\\varepsilon\\in\\{0,1\\}$. The edges are the rungs $\\{(i,0),(i,1)\\}$, the rails $\\{(i,\\varepsilon),(i+1,\\varepsilon)\\}$ for $0\\le i\\le n-2$, and the seam edges $\\{(n-1,\\varepsilon),(0,(\\varepsilon+t)\\bmod 2)\\}$.\n\nThis includes the circular ladders $CL_n=G_n^0$ for odd $n$ and the Möbius ladders $M_{2n}=G_n^1$ for even $n$. These are precisely the non-bipartite ladders in the two families.",
+      "id": "range-and-parity",
+      "lean_fragment": "∀ (n : ℕ) (twisted : Bool), 5 ≤ n →\n        (n + (if twisted = true then 1 else 0)) % 2 = 1 →\n        let Vertex := Fin n × Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 5$ be an integer, let $t\\in\\{0,1\\}$ with $n+t$ odd, and put $G=G_n^t$. Its vertices are $(i,\\varepsilon)$ with $0\\le i<n$ and $\\varepsilon\\in\\{0,1\\}$. The edges are the rungs $\\{(i,0),(i,1)\\}$, the rails $\\{(i,\\varepsilon),(i+1,\\varepsilon)\\}$ for $0\\le i\\le n-2$, and the seam edges $\\{(n-1,\\varepsilon),(0,(\\varepsilon+t)\\bmod 2)\\}$.",
+      "id": "ladder-edges",
+      "lean_fragment": "let Vertex := Fin n × Bool\n        let rail : Vertex → Vertex → Prop := fun u v =>\n          v.1.val = (u.1.val + 1) % n ∧\n            v.2 = (if u.1.val + 1 = n ∧ twisted = true then !u.2 else u.2)\n        let graph : SimpleGraph Vertex :=\n          { Adj := fun u v =>\n              u ≠ v ∧ ((u.1 = v.1 ∧ u.2 ≠ v.2) ∨ rail u v ∨ rail v u)\n            symm := ⟨by\n              intro u v h\n              refine ⟨Ne.symm h.1, ?_⟩\n              rcases h.2 with ⟨hcol, hrow⟩ | hrail | hrail\n              · exact Or.inl ⟨hcol.symm, Ne.symm hrow⟩\n              · exact Or.inr (Or.inr hrail)\n              · exact Or.inr (Or.inl hrail)⟩\n            loopless := ⟨by\n              intro u h\n              exact h.1 rfl⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The facets of $\\Delta_k(G)$ are the complements $V(G)\\setminus S$ of the $k$-vertex sets $S$ for which the induced subgraph $G[S]$ is disconnected. Here $k=2n-4$, so the facets are the four-vertex sets whose deletion disconnects $G$.",
+      "id": "cut-complex-realization",
+      "lean_fragment": "let k := 2 * n - 4\n        let connected : Finset Vertex → Prop := fun s =>\n          (graph.induce {v | v ∈ s}).Preconnected\n        let subsets := (Finset.univ : Finset Vertex).powerset\n        let c := (subsets.filter fun s => s.card = k ∧ connected s).card\n        let b := (subsets.filter fun s =>\n          s.card = k + 1 ∧ 3 ≤ s.card ∧ connected s ∧\n            ∀ v ∈ s, connected (s.erase v)).card\n        let beta : ℤ := (Nat.choose (2 * n - 1) (k - 1) : ℤ) - (c : ℤ) + (b : ℤ)\n        let realization : Type :=\n          {x : Vertex → ℝ // (∀ v, 0 ≤ x v) ∧ Finset.sum Finset.univ x = 1 ∧\n            ∃ d : Finset Vertex, d.card = 4 ∧ ¬ connected (Finset.univ \\ d) ∧\n              ∀ v, v ∉ d → x v = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $c_k(G)$ counts the $k$-vertex sets inducing connected subgraphs, and $b_{k+1}(G)$ counts the $(k+1)$-vertex sets inducing two-connected subgraphs. An induced subgraph is two-connected if it has at least three vertices, is connected, and stays connected after deleting any one of its vertices.",
+      "id": "connected-and-two-connected-counts",
+      "lean_fragment": "let connected : Finset Vertex → Prop := fun s =>\n          (graph.induce {v | v ∈ s}).Preconnected\n        let subsets := (Finset.univ : Finset Vertex).powerset\n        let c := (subsets.filter fun s => s.card = k ∧ connected s).card\n        let b := (subsets.filter fun s =>\n          s.card = k + 1 ∧ 3 ≤ s.card ∧ connected s ∧\n            ∀ v ∈ s, connected (s.erase v)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of spheres in the question is specified by the paper's formula\n$$\n\\beta_k(G)=\\binom{2n-1}{k-1}-c_k(G)+b_{k+1}(G).\n$$\nHere $c_k(G)$ counts the $k$-vertex sets inducing connected subgraphs, and $b_{k+1}(G)$ counts the $(k+1)$-vertex sets inducing two-connected subgraphs. An induced subgraph is two-connected if it has at least three vertices, is connected, and stays connected after deleting any one of its vertices.",
+      "id": "sphere-multiplicity-formula",
+      "lean_fragment": "let k := 2 * n - 4\n        let connected : Finset Vertex → Prop := fun s =>\n          (graph.induce {v | v ∈ s}).Preconnected\n        let subsets := (Finset.univ : Finset Vertex).powerset\n        let c := (subsets.filter fun s => s.card = k ∧ connected s).card\n        let b := (subsets.filter fun s =>\n          s.card = k + 1 ∧ 3 ≤ s.card ∧ connected s ∧\n            ∀ v ∈ s, connected (s.erase v)).card\n        let beta : ℤ := (Nat.choose (2 * n - 1) (k - 1) : ℤ) - (c : ℤ) + (b : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every ladder $G$ in the specified range, is the geometric realization of $\\Delta_{2n-4}(G)$ homotopy equivalent to a wedge of exactly $\\beta_{2n-4}(G)$ copies of the three-sphere $S^3$?",
+      "id": "universal-wedge-conclusion",
+      "lean_fragment": "∃ copies : ℕ,\n          let wedge : Type :=\n            {x : Fin copies × Fin 4 → ℝ // x = 0 ∨\n              ∃ i : Fin copies,\n                Finset.sum Finset.univ (fun j : Fin 4 =>\n                  (x (i, j) - (if j = 0 then 1 else 0)) ^ 2) = 1 ∧\n                ∀ j : Fin copies, j ≠ i → ∀ a : Fin 4, x (j, a) = 0}\n          (copies : ℤ) = beta ∧ Nonempty (realization ≃ₕ wedge)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-716e1e634444cf061323aea41ac2ceb16d6dfbc5",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether every non-bipartite circular or Möbius ladder with at least five columns has a four-vertex deletion cut complex homotopy equivalent to a wedge of three-spheres. The number of spheres is the binomial coefficient specified by the vertex and cut sizes, decreased by the number of connected sets of the cut size and increased by the number of two-connected sets with one more vertex.",
+      "credit": "Anshu Agarwal, Biplab Basak, Utkarsh Dubey, and Debolina Ghosh posed this question in the first sentence of Question Nine dot Two in the first version of their 2026 preprint on the cut complexes of circular and Möbius ladders.",
+      "motivation": "The main theorem gives the homotopy type of ladder cut complexes for smaller cut indices. Four-vertex deletion is the next case, and the paper reports small examples whose reduced homology is concentrated in degree three.",
+      "statement": "For every ladder $G$ in the specified range, is the geometric realization of $\\Delta_{2n-4}(G)$ homotopy equivalent to a wedge of exactly $\\beta_{2n-4}(G)$ copies of the three-sphere $S^3$?\n\nThe facets of $\\Delta_k(G)$ are the complements $V(G)\\setminus S$ of the $k$-vertex sets $S$ for which the induced subgraph $G[S]$ is disconnected. Here $k=2n-4$, so the facets are the four-vertex sets whose deletion disconnects $G$.\n\nThe number of spheres in the question is specified by the paper's formula\n$$\n\\beta_k(G)=\\binom{2n-1}{k-1}-c_k(G)+b_{k+1}(G).\n$$\nHere $c_k(G)$ counts the $k$-vertex sets inducing connected subgraphs, and $b_{k+1}(G)$ counts the $(k+1)$-vertex sets inducing two-connected subgraphs. An induced subgraph is two-connected if it has at least three vertices, is connected, and stays connected after deleting any one of its vertices.",
+      "title": "Wedges of three-spheres for four-vertex deletion cut complexes of non-bipartite ladders"
+    },
+    "zh": {
+      "contribution": "问题询问每个至少五列的非二分环形梯图或莫比乌斯梯图的四顶点删除割复形，是否同伦等价于三维球面的楔和。球面个数由顶点数和割指标确定的二项式系数给出，再减去割指标大小的连通顶点集数，加上多一个顶点的二连通顶点集数。",
+      "credit": "Anshu Agarwal、Biplab Basak、Utkarsh Dubey 和 Debolina Ghosh 在二〇二六年关于环形梯图与莫比乌斯梯图割复形的预印本第一版中，于第九点二问首句提出了这个问题。",
+      "motivation": "原论文的主定理确定了较小割指标下梯图割复形的同伦型。四顶点删除是下一个情形，论文报告的小规模非二分梯图算例的约化同调集中在第三度。",
+      "statement": "对规定范围内的每一个梯图 $G$，割复形 $\\Delta_{2n-4}(G)$ 的几何实现是否同伦等价于恰好 $\\beta_{2n-4}(G)$ 个三维球面 $S^3$ 的楔和？\n\n$\\Delta_k(G)$ 的极大面是 $k$ 元顶点集 $S$ 的补集 $V(G)\\setminus S$，其中诱导子图 $G[S]$ 不连通。这里 $k=2n-4$，因此极大面正是删去后使 $G$ 不连通的四元顶点集。\n\n问题中的球面个数由原文公式给出\n$$\n\\beta_k(G)=\\binom{2n-1}{k-1}-c_k(G)+b_{k+1}(G).\n$$\n其中 $c_k(G)$ 计数诱导连通子图的 $k$ 元顶点集，$b_{k+1}(G)$ 计数诱导二连通子图的 $(k+1)$ 元顶点集。二连通子图至少有三个顶点，本身连通，且删去其中任一顶点后仍连通。",
+      "title": "非二分梯图的四顶点删除割复形与三维球面楔和"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-050941-6FD8-NonBipartiteLadderFourVertexDeletionSphereWedge",
+  "review_scope": {
+    "boundary_cases": "At five columns the circular ladder is included. At six columns the Möbius ladder is included. The surviving set has at least six vertices and a wedge with zero summands is a point.",
+    "correspondence": {
+      "conclusion": "The existence of a homotopy equivalence with a wedge of exactly the number of three-spheres in Equation One dot One is the positive proposition being registered.",
+      "correspondence": "Question Nine dot Two, the introduction, and the definitions and parity lemma supply the claim and each mathematical ingredient in the fixed target.",
+      "definitions": "The row and column graph, induced connectivity, four-vertex facets, sphere count, barycentric realization and finite wedge agree with the definitions in the paper.",
+      "hypotheses": "Every natural column count at least five and both seam choices are considered under the odd sum of the column count and seam parameter, as in the parity criterion.",
+      "reviewer": "site-review-YcoB9qNhl5aUlVFKSXfN-MYJ8-0ZhoQWsi-dA5P_S1Y",
+      "scope": "The registered branch is the complete first sentence of Question Nine dot Two. Its second sentence asks for the homotopy types at four and three deletions for the bipartite families.",
+      "source_statement": "The first sentence of Question Nine dot Two asks the same universal yes-or-no question about the four-vertex deletion complex of a non-bipartite ladder."
+    },
+    "dependencies": "The target uses Mathlib graph, finite-set and topology definitions. The paper supplies the motivating theorem and finite homology evidence. The fixed Trureturing theorem concerns the independent bipartite three-vertex branch.",
+    "domains": "The columns have natural size and the two rows and seam choices are Boolean. The cut count uses finite vertex subsets and integer arithmetic. The two spaces use the subspace topology of finite products of real lines.",
+    "nonvacuity": "Both parity branches occur. In either family a vertex can survive the deletion of its three neighbors and a fourth distinct vertex, with other vertices also surviving. This supplies four-vertex facets.",
+    "preparer": "site-publication-716e1e634444cf061323aea41ac2ceb16d6dfbc5",
+    "reviewer": "site-review-YcoB9qNhl5aUlVFKSXfN-MYJ8-0ZhoQWsi-dA5P_S1Y",
+    "source_sha256": "1501602ebf415e3e5861f2c391e288036bc039778205d8dd835c44b98dbdeffb",
+    "target_digest": "4d664d2401936fba5f006ca04ad5dd81b0df4893f8ec56970b5c242dd99d433e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anshu Agarwal",
+      "Biplab Basak",
+      "Utkarsh Dubey",
+      "Debolina Ghosh"
+    ],
+    "locator": "Question Nine dot Two, first sentence, on four-vertex deletion in non-bipartite ladders.",
+    "path": "README.md",
+    "prior_credit": "Agarwal, Basak, Dubey, and Ghosh posed the question. Their main theorem establishes the wedge formula for smaller cut indices, and Table Two reports reduced Betti numbers for two non-bipartite ladders at the cut index in this question.",
+    "revision": "716e1e634444cf061323aea41ac2ceb16d6dfbc5",
+    "sha256": "1501602ebf415e3e5861f2c391e288036bc039778205d8dd835c44b98dbdeffb"
+  },
+  "source_digest": "1501602ebf415e3e5861f2c391e288036bc039778205d8dd835c44b98dbdeffb",
+  "sources": {
+    "README.md": {
+      "sha256": "1501602ebf415e3e5861f2c391e288036bc039778205d8dd835c44b98dbdeffb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  open scoped ContinuousMap in\n  by\n    classical\n    exact\n      ∀ (n : ℕ) (twisted : Bool), 5 ≤ n →\n        (n + (if twisted = true then 1 else 0)) % 2 = 1 →\n        let Vertex := Fin n × Bool\n        let rail : Vertex → Vertex → Prop := fun u v =>\n          v.1.val = (u.1.val + 1) % n ∧\n            v.2 = (if u.1.val + 1 = n ∧ twisted = true then !u.2 else u.2)\n        let graph : SimpleGraph Vertex :=\n          { Adj := fun u v =>\n              u ≠ v ∧ ((u.1 = v.1 ∧ u.2 ≠ v.2) ∨ rail u v ∨ rail v u)\n            symm := ⟨by\n              intro u v h\n              refine ⟨Ne.symm h.1, ?_⟩\n              rcases h.2 with ⟨hcol, hrow⟩ | hrail | hrail\n              · exact Or.inl ⟨hcol.symm, Ne.symm hrow⟩\n              · exact Or.inr (Or.inr hrail)\n              · exact Or.inr (Or.inl hrail)⟩\n            loopless := ⟨by\n              intro u h\n              exact h.1 rfl⟩ }\n        let k := 2 * n - 4\n        let connected : Finset Vertex → Prop := fun s =>\n          (graph.induce {v | v ∈ s}).Preconnected\n        let subsets := (Finset.univ : Finset Vertex).powerset\n        let c := (subsets.filter fun s => s.card = k ∧ connected s).card\n        let b := (subsets.filter fun s =>\n          s.card = k + 1 ∧ 3 ≤ s.card ∧ connected s ∧\n            ∀ v ∈ s, connected (s.erase v)).card\n        let beta : ℤ := (Nat.choose (2 * n - 1) (k - 1) : ℤ) - (c : ℤ) + (b : ℤ)\n        let realization : Type :=\n          {x : Vertex → ℝ // (∀ v, 0 ≤ x v) ∧ Finset.sum Finset.univ x = 1 ∧\n            ∃ d : Finset Vertex, d.card = 4 ∧ ¬ connected (Finset.univ \\ d) ∧\n              ∀ v, v ∉ d → x v = 0}\n        ∃ copies : ℕ,\n          let wedge : Type :=\n            {x : Fin copies × Fin 4 → ℝ // x = 0 ∨\n              ∃ i : Fin copies,\n                Finset.sum Finset.univ (fun j : Fin 4 =>\n                  (x (i, j) - (if j = 0 then 1 else 0)) ^ 2) = 1 ∧\n                ∀ j : Fin copies, j ≠ i → ∀ a : Fin 4, x (j, a) = 0}\n          (copies : ℤ) = beta ∧ Nonempty (realization ≃ₕ wedge)\n",
+    "state": "preparing",
+    "target_digest": "4d664d2401936fba5f006ca04ad5dd81b0df4893f8ec56970b5c242dd99d433e"
+  },
+  "target_id": "proposition"
+}

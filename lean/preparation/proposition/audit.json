@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Five columns selects the circular branch and six columns selects the Möbius branch. The same parity restriction applies at each larger size.",
+      "clause": "range-and-parity",
+      "conclusion": "Every odd-column circular ladder and every even-column Möbius ladder in the stated size range falls under the claim.",
+      "definitions": "The seam choice contributes zero for the circular graph and one for the Möbius graph. Odd parity is the non-bipartite case of Lemma Two dot One.",
+      "dependencies": "This comparison uses the paper’s ladder notation and the bipartite parity criterion. Lean uses natural arithmetic and Boolean case values.",
+      "hypotheses": "The lower bound is inclusive at five, and the sum of the column count and the seam parameter must be odd.",
+      "nonvacuity": "The circular ladder on ten vertices and the Möbius ladder on twelve vertices witness the allowed parameter combinations.",
+      "quantifiers": "The claim universally quantifies natural column counts and the two seam choices encoded by a Boolean, before imposing both hypotheses.",
+      "scope_and_credit": "The four preprint authors pose the non-bipartite universal question in the first sentence of Question Nine dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The transition from the last column to zero is the sole place where the twisted choice changes rail endpoints.",
+      "clause": "ladder-edges",
+      "conclusion": "The resulting simple graph has precisely the rungs, interior rails and seam edges, with both orientations in its adjacency relation.",
+      "definitions": "A rung keeps the column and changes the row. A successor edge keeps the row except at the twisted seam, which reverses the row.",
+      "dependencies": "The paper’s ladder definition is implemented with finite columns and Mathlib simple graphs, with explicit symmetry and irreflexivity.",
+      "hypotheses": "The lower bound ensures distinct adjacent columns and the modulus sends the successor of the last column to zero.",
+      "nonvacuity": "Every column supplies a rung and the last column supplies exactly two seam edges for each allowed choice.",
+      "quantifiers": "The edge predicates apply to every pair of vertices from all columns and both rows of each ladder in the question.",
+      "scope_and_credit": "This graph definition comes from the introduction of the four-author preprint and supplies the graph in the first sentence of Question Nine dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinates may vanish on any vertices of the chosen facet, which includes each nonempty lower-dimensional face in the realization.",
+      "clause": "cut-complex-realization",
+      "conclusion": "The union of the resulting barycentric simplices is the geometric realization of the cut complex in the source definition.",
+      "definitions": "A four-vertex set is a facet exactly when the induced graph on its complement is disconnected. Nonnegative weights of sum one realize every face of that facet.",
+      "dependencies": "The comparison uses the cut and realization conventions in the paper and Mathlib induced preconnectedness and finite sums.",
+      "hypotheses": "There are twice as many vertices as columns. The complement of a four-element subset therefore has the required cut size.",
+      "nonvacuity": "Deleting a vertex’s three neighbors and another vertex leaves that vertex isolated and leaves other survivors in each allowed ladder.",
+      "quantifiers": "A real coordinate function belongs to the realization when some four-element deletion set with disconnected complement contains its support.",
+      "scope_and_credit": "The definition in the introduction supplies the four-vertex deletion complex used in the first sentence of the four authors’ question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cut-size floor is six, and single deletions in the two-connectedness test leave at least six vertices. The source connectivity convention also covers empty sets.",
+      "clause": "connected-and-two-connected-counts",
+      "conclusion": "The two finite cardinalities give the connected and two-connected terms in the paper’s sphere-multiplicity formula.",
+      "definitions": "The first count uses induced connectedness. The second requires at least three vertices, induced connectedness, and induced connectedness after each single deletion.",
+      "dependencies": "Mathlib’s preconnectedness tests reachability between all pairs in an induced graph, in line with the paper’s connectivity convention.",
+      "hypotheses": "The cut size is twice the column count less four. The second filter selects one more vertex within the same ladder.",
+      "nonvacuity": "The finite powerset contains subsets of both prescribed sizes. Each filter counts its actual qualifying subsets and can represent zero.",
+      "quantifiers": "The counts range over all vertex subsets at the two indicated cardinalities. The deletion condition ranges over every vertex in a counted subset.",
+      "scope_and_credit": "The definitions of both counts are those of the four authors in the introduction and the graph preliminaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arithmetic in the formula is signed, and zero agrees with the paper’s point convention for a wedge with zero summands.",
+      "clause": "sphere-multiplicity-formula",
+      "conclusion": "The resulting integer is exactly the right-hand side of Equation One dot One specialized to the ladder.",
+      "definitions": "The binomial coefficient chooses one less than the cut index from one less than the vertex count, with the connected count subtracted and the two-connected count added.",
+      "dependencies": "The formula uses ordinary binomial coefficients and integer arithmetic together with the two finite cardinalities just reviewed.",
+      "hypotheses": "The vertex count is twice the natural column count. Its lower bound keeps the natural subtractions in the binomial arguments in range.",
+      "nonvacuity": "The finite coefficient and counts define an integer for every allowed input, and the claim requires a natural number of spheres with that exact value.",
+      "quantifiers": "The integer multiplicity is computed from the two subset counts separately for each admissible ladder and its prescribed cut index.",
+      "scope_and_credit": "Equation One dot One of the four-author preprint determines the exact number asked for in Question Nine dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero coordinate function realizes a point for zero summands. With one summand the construction is a single three-sphere.",
+      "clause": "universal-wedge-conclusion",
+      "conclusion": "A finite union of these sphere blocks realizes the based wedge. The final condition asserts the homotopy equivalence in the positive direction of the source question.",
+      "definitions": "Each summand is a unit sphere in a four-dimensional real coordinate block, translated to contain the origin. Distinct blocks intersect only at the shared base point.",
+      "dependencies": "Mathlib supplies the product and subspace topologies and homotopy equivalences. The paper supplies the finite wedge and dimension convention.",
+      "hypotheses": "The source space is the four-vertex deletion realization, and the integer value of the natural number of summands must equal the paper’s formula.",
+      "nonvacuity": "The source realization contains facet simplices and the wedge always contains its base point. The obligation is to construct the full equivalence at the required multiplicity.",
+      "quantifiers": "For each admissible ladder the claim requires a natural number of summands and a witness of a homotopy equivalence.",
+      "scope_and_credit": "The four authors’ first sentence is the entire registered claim. The fixed Trureturing theorem on two circles addresses their separate bipartite three-deletion branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a882dd7573c196c88ee8e894e9a5f3c34e625b8fac2285dca271fc8f3d75b826",
+  "repository": "lean4human/L4H-20261212-050941-6FD8-NonBipartiteLadderFourVertexDeletionSphereWedge",
+  "reviewer_operation": "site-review-YcoB9qNhl5aUlVFKSXfN-MYJ8-0ZhoQWsi-dA5P_S1Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Question Nine dot Two in the first preprint version gives the complete universal yes-or-no claim. The ladder definition and Lemma Two dot One identify its full graph range. The introduction and graph preliminaries fix the cut complex and both counts in Equation One dot One. The barycentric realization, dimension-three wedge, exact integer multiplicity and homotopy equivalence all appear in the frozen target. The two bipartite indices occur in a separate sentence. The main theorem ends at five deleted vertices and the four-deletion entries in Table Two report finite homology calculations.",
+  "source_digest": "1501602ebf415e3e5861f2c391e288036bc039778205d8dd835c44b98dbdeffb",
+  "target_id": "proposition"
+}
